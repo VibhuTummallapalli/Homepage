@@ -1,4 +1,4 @@
-import { projects, type Project, type Category, categories } from '../data/site';
+import { projects, featuredSlugs, type Project, type Category, categories } from '../data/site';
 
 const MONTHS: Record<string, number> = {
   jan: 1, feb: 2, mar: 3, apr: 4, may: 5, jun: 6,
@@ -38,8 +38,12 @@ const byRecency = (a: Project, b: Project) => endKey(b.dates) - endKey(a.dates);
 /** Every project, newest first. */
 export const allProjects: Project[] = [...projects].sort(byRecency);
 
-/** Home-page picks. Flip `featured` in site.ts to change what lands here. */
-export const featuredProjects: Project[] = allProjects.filter((p) => p.featured);
+/** Home-page picks, in the order `featuredSlugs` (site.ts) lists them. */
+export const featuredProjects: Project[] = featuredSlugs.map((slug) => {
+  const p = projects.find((x) => x.slug === slug);
+  if (!p) throw new Error(`featuredSlugs: no project with slug "${slug}"`);
+  return p;
+});
 
 /** Only the categories that actually have projects, in their declared order. */
 export const activeCategories: Category[] = categories.filter((c) =>

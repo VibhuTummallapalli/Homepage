@@ -12,9 +12,9 @@ const asset = (p: string) =>
 
 const experienceMeta: Record<string, string> = {
   'Undergraduate Research Assistant':
-    'Built data ingestion prototypes in Python, C#, and Java across three faculty research projects in health tech and cybersecurity. Maintained Python/Maven environments and local LLM integrations supporting team-wide reproducibility.',
+    'Owned prototype creation for two faculty research projects in health tech and LLM evaluation: a GPT-4o Vision dental charting tool with a 5-step clinical prompt pipeline (presented at ECU RCAW and CORAS 2026), and a catalog of 9 metamorphic relations with a Python/CrewAI framework for testing multi-agent LLM systems.',
   'Learning Assistant':
-    'Tutored 50+ students in Algebra, Calculus, and Statistics through weekly review sessions and office hours — raising failing test scores to 80%+ and helping 75% of students earn a 4.0 in the course.',
+    'Tutored 50+ students one-on-one and in groups in Algebra, Calculus, and Statistics, raising failing test scores to 80%+ and helping 75% of the students I worked with earn a 4.0.',
 };
 
 const yearRange = (s: string) =>
@@ -34,13 +34,10 @@ const restCount = allProjects.length - featuredProjects.length;
     <section class="pt-20 md:pt-32 pb-16 md:pb-24" data-reveal>
       <div class="flex flex-col-reverse md:flex-row md:items-start md:justify-between gap-10">
         <div class="flex-1">
-          <p class="eyebrow mb-6">AI engineer · Charlotte, NC</p>
-          <h1 class="font-serif text-navy-900 text-5xl md:text-7xl leading-[1.02] tracking-tight mb-8">
-            Hi, I'm Vibhu.
+          <h1 class="font-serif text-navy-900 text-5xl md:text-7xl leading-[1.02] tracking-tight mb-6">
+            {profile.name}
           </h1>
-          <p class="text-xl md:text-2xl text-stone-700 leading-snug font-light mb-10 max-w-xl">
-            I build agentic AI systems and LLM-powered applications.
-          </p>
+          <p class="eyebrow mb-10">AI engineer · Charlotte, NC</p>
           <div class="flex flex-wrap items-center gap-x-6 gap-y-3 text-sm">
             <a href={`mailto:${profile.email}`} class="arrow-link">Email</a>
             <a href={profile.github} target="_blank" rel="noopener noreferrer" class="arrow-link">GitHub</a>
@@ -64,13 +61,45 @@ const restCount = allProjects.length - featuredProjects.length;
       <div class="grid md:grid-cols-[auto_1fr] md:gap-12 gap-3">
         <p class="eyebrow md:pt-1">Currently</p>
         <p class="text-lg text-stone-700 leading-relaxed">
-          Finished my B.S. in <span class="text-navy-800 font-medium">Software Engineering</span> at
-          East Carolina University. Started an M.S. in <span class="text-navy-800 font-medium">Artificial Intelligence</span>
-          at UNC Charlotte this fall. Open to
-          <span class="text-navy-800 font-medium">full-time</span> roles
-          in Charlotte.
+          Started an M.S. in <span class="text-navy-800 font-medium">Artificial Intelligence</span>
+          at UNC Charlotte this fall. Joining
+          <span class="text-navy-800 font-medium">Newell Brands</span> as a Sales AI &amp; Analytics
+          Developer intern in Summer 2027.
         </p>
       </div>
+    </section>
+
+    <div class="rule"></div>
+
+    <!-- Experience -->
+    <section id="experience">
+      <h2 class="eyebrow mb-12" data-reveal>Experience</h2>
+      <ol class="space-y-4 md:space-y-6">
+        {
+          experience.map((e, i) => (
+            <li
+              class={`transition-colors duration-300 rounded-xl px-4 md:px-6 py-5 md:py-6 -mx-4 md:-mx-6 ${
+                i % 2 === 0 ? 'hover:bg-navy-50' : 'hover:bg-stone-100'
+              }`}
+              data-reveal
+            >
+              <!-- Same title row as ProjectEntry so the two lists line up. -->
+              <div class="flex flex-col md:flex-row md:items-baseline md:justify-between gap-1 md:gap-6 mb-2">
+                <h3 class="text-xl md:text-2xl font-semibold text-navy-900 tracking-tight">
+                  {e.role}
+                </h3>
+                <span class="text-sm text-navy-500 tabular-nums tracking-wide whitespace-nowrap">
+                  {yearRange(e.dates)}
+                </span>
+              </div>
+              <p class="text-sm text-navy-600 mb-4">{e.org}</p>
+              <p class="text-base text-stone-700 leading-relaxed max-w-2xl">
+                {experienceMeta[e.role] ?? e.bullets[0]}
+              </p>
+            </li>
+          ))
+        }
+      </ol>
     </section>
 
     <div class="rule"></div>
@@ -85,7 +114,7 @@ const restCount = allProjects.length - featuredProjects.length;
       <ol class="space-y-8 md:space-y-10">
         {
           featuredProjects.map((p, i) => (
-            <ProjectEntry project={p} index={i} striped={i % 2 === 1} />
+            <ProjectEntry project={p} striped={i % 2 === 1} showDates={false} />
           ))
         }
       </ol>
@@ -115,38 +144,6 @@ const restCount = allProjects.length - featuredProjects.length;
           </a>
         )
       }
-    </section>
-
-    <div class="rule"></div>
-
-    <!-- Experience -->
-    <section id="experience">
-      <h2 class="eyebrow mb-12" data-reveal>Experience</h2>
-      <ol class="space-y-4 md:space-y-6">
-        {
-          experience.map((e, i) => (
-            <li
-              class={`grid md:grid-cols-[10rem_1fr] gap-2 md:gap-10 transition-colors duration-300 rounded-xl px-4 md:px-6 py-5 md:py-6 -mx-4 md:-mx-6 ${
-                i % 2 === 0 ? 'hover:bg-navy-50' : 'hover:bg-stone-100'
-              }`}
-              data-reveal
-            >
-              <p class="text-sm text-navy-500 tabular-nums tracking-wide whitespace-nowrap md:pt-1">
-                {yearRange(e.dates)}
-              </p>
-              <div>
-                <h3 class="text-lg font-semibold text-navy-900 tracking-tight">
-                  {e.role}
-                </h3>
-                <p class="text-sm text-stone-500 mb-3">{e.org}</p>
-                <p class="text-base text-stone-700 leading-relaxed max-w-2xl">
-                  {experienceMeta[e.role] ?? e.bullets[0]}
-                </p>
-              </div>
-            </li>
-          ))
-        }
-      </ol>
     </section>
 
     <div class="rule"></div>
